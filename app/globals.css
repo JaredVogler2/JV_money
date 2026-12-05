@@ -887,6 +887,19 @@ svg {
   margin-top: 8px;
 }
 
+.setup-guide {
+  max-width: 760px;
+}
+
+.setup-steps {
+  margin: 0;
+  padding-inline-start: 1.4em;
+}
+
+.setup-steps li + li {
+  margin-top: 8px;
+}
+
 @media (max-width: 710px) {
   .get-app-grid {
     grid-template-columns: minmax(0, 1fr);

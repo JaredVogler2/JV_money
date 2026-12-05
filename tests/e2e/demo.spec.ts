@@ -56,6 +56,10 @@ test('navigates all demo tabs and reaches the signed-out screen', async ({
   await expect(
     page.getByRole('heading', { level: 1, name: 'Sign in to JV Money' }),
   ).toBeVisible();
+  await expect(
+    page.getByText(/Personal accounts will be invitation-only/),
+  ).toBeVisible();
+  await expect(page.locator('form')).toHaveCount(0);
 });
 
 test('toggles balance privacy in the demo shell', async ({ page }) => {
@@ -77,6 +81,30 @@ test('toggles balance privacy in the demo shell', async ({ page }) => {
   await expect(hiddenAmounts).toHaveCount(0);
 });
 
+test('leaves AI off and key entry unavailable in demo settings', async ({
+  page,
+}) => {
+  await page.goto('/settings');
+
+  const environment = page.getByRole('region', { name: 'Environment' });
+  await expect(
+    environment.getByText('AI settings', { exact: true }),
+  ).toBeVisible();
+  await expect(environment.getByText('Off', { exact: true })).toBeVisible();
+  await expect(
+    environment.getByText(
+      /Each invited user will manage separate OpenAI and Anthropic API keys/,
+    ),
+  ).toBeVisible();
+  await expect(
+    environment.getByText(/Key entry is unavailable in this demo/),
+  ).toBeVisible();
+  await expect(page.getByRole('textbox', { includeHidden: true })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+});
+
 test('serves a private no-store synthetic summary', async ({ request }) => {
   const response = await request.get('/api/demo/summary');
 
@@ -94,7 +122,7 @@ test('serves a private no-store synthetic summary', async ({ request }) => {
   expect(summary.accounts.length).toBeGreaterThan(0);
 });
 
-test('opens app setup from the header and exposes source links', async ({
+test('opens the public setup guide and keeps the GitHub source separate', async ({
   page,
   isMobile,
 }) => {
@@ -124,19 +152,39 @@ test('opens app setup from the header and exposes source links', async ({
   await expect(
     page.getByRole('link', { name: 'View source on GitHub' }),
   ).toHaveAttribute('href', sourceRepository);
-  await expect(
-    page.getByRole('link', { name: 'Read the setup guide' }),
-  ).toHaveAttribute(
-    'href',
-    `${sourceRepository}/blob/main/docs/self-hosting.md`,
-  );
+  await expect(page.getByText(/GitHub invitation/i)).toBeVisible();
 
-  const horizontalOverflow = await page.evaluate(
-    () =>
-      document.documentElement.scrollWidth -
-      document.documentElement.clientWidth,
+  const horizontalOverflow = () =>
+    page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+  expect(await horizontalOverflow()).toBeLessThanOrEqual(0);
+
+  const guideLink = page.getByRole('link', { name: 'Read the setup guide' });
+  await expect(guideLink).toHaveAttribute('href', '/get-the-app/setup');
+  await guideLink.click();
+
+  await expect(page).toHaveURL('/get-the-app/setup');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Setup guide' }),
+  ).toBeVisible();
+
+  const localSetup = page.getByRole('region', {
+    name: 'Run your own copy on a computer',
+  });
+  await expect(localSetup.getByText(/GitHub invitation/i)).toBeVisible();
+  const commands = localSetup.locator('pre code');
+  await expect(commands).toBeVisible();
+  await expect(commands).toHaveText(
+    `git clone ${sourceRepository} jv-money\ncd jv-money\nnpm ci\nnpm run dev`,
   );
-  expect(horizontalOverflow).toBeLessThanOrEqual(0);
+  await expect(localSetup.getByText('http://localhost:3000')).toBeVisible();
+  await expect(
+    localSetup.getByRole('link', { name: 'View source on GitHub' }),
+  ).toHaveAttribute('href', sourceRepository);
+  expect(await horizontalOverflow()).toBeLessThanOrEqual(0);
 });
 
 test('serves the standalone manifest and PNG install icons', async ({

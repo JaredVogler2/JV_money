@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHeading } from '@/components/demo-records';
 import { Icon } from '@/components/ui/icon';
 import { readAppConfig } from '@/server/env';
@@ -65,12 +66,9 @@ export default function GetTheAppPage() {
               <a className="text-link" href={sourceRepositoryUrl}>
                 View source on GitHub <Icon name="arrowUpRight" />
               </a>
-              <a
-                className="text-link"
-                href={`${sourceRepositoryUrl}/blob/main/docs/self-hosting.md`}
-              >
-                Read the setup guide <Icon name="arrowUpRight" />
-              </a>
+              <Link className="text-link" href="/get-the-app/setup">
+                Read the setup guide <Icon name="arrowRight" />
+              </Link>
             </div>
           </div>
         </section>

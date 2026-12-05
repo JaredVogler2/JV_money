@@ -39,9 +39,11 @@ export default function SettingsPage() {
                 <Icon name="spark" />
               </span>
               <div className="record-content">
-                <dt className="record-title">AI provider</dt>
+                <dt className="record-title">AI settings</dt>
                 <dd className="record-detail">
-                  Sample answers use the demo snapshot
+                  Each invited user will manage separate OpenAI and Anthropic
+                  API keys for their own account here. Key entry is unavailable
+                  in this demo.
                 </dd>
               </div>
               <span className="setting-value">Off</span>
