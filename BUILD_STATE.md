@@ -1,5 +1,13 @@
 # Build state
 
+## Phase 02 • Demo sharing and phone installation
+
+The demo provides a Get the app page for adding the hosted web app to an iPhone or Android Home Screen and running a separate copy from GitHub. The owner approved direct public access to the synthetic demo at `finance.jaredvogler.com` and `jv-money-demo.vercel.app`. The source repository stays private with GitHub invitations. [Setup guide](docs/self-hosting.md)
+
+The web app uses a standalone manifest and local icons. It has no service worker or offline financial data. All financial values are fixtures, and preview protection stays separate from public production demo access. The shareable-demo work does not complete the full Phase 02 UI gate.
+
+Verification passed for formatting, lint, 38 unit tests, 12 desktop and mobile Chromium tests, the production demo build and the build output scan. Chromium checked the source links, 320px layout, manifest, icon dimensions and absence of offline demo data storage. Physical-device installation still needs manual verification.
+
 ## Phase 01 • Foundation and demo-first scaffold
 
 The credential-free demo foundation passed the Phase 01 technical gate. Owner review is the next gate.

@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       },
       { source: '/', headers: [privateResponse] },
       {
-        source: '/:route(ask|activity|plan|settings|sign-in)',
+        source: '/:route(ask|activity|plan|settings|sign-in|get-the-app)',
         headers: [privateResponse],
       },
       { source: '/api/:path*', headers: [privateResponse] },

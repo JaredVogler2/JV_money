@@ -6,6 +6,7 @@ export interface AppConfig {
   readonly mode: RunningMode;
   readonly liveBankingEnabled: false;
   readonly origin: string;
+  readonly sourceRepositoryUrl: string;
   readonly ownerUserId: string | null;
   readonly timeZone: string;
   readonly currency: 'USD';
@@ -13,6 +14,20 @@ export interface AppConfig {
 }
 
 type Environment = Readonly<Record<string, string | undefined>>;
+
+const defaultSourceRepositoryUrl = 'https://github.com/JaredVogler2/JV_money';
+const githubRepositoryPattern =
+  /^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+\/?$/;
+
+function validateSourceRepository(value: string): string {
+  const url = value.replace(/\/$/, '');
+  if (!githubRepositoryPattern.test(value) || /\/\.{1,2}$/.test(url)) {
+    throw new Error(
+      'APP_SOURCE_REPOSITORY must be an HTTPS GitHub repository URL.',
+    );
+  }
+  return url;
+}
 
 function validateOrigin(value: string): string {
   let url: URL;
@@ -73,6 +88,9 @@ export function parseAppConfig(env: Environment): AppConfig {
     mode,
     liveBankingEnabled: false,
     origin: validateOrigin(env.APP_ORIGIN ?? 'http://localhost:3000'),
+    sourceRepositoryUrl: validateSourceRepository(
+      env.APP_SOURCE_REPOSITORY ?? defaultSourceRepositoryUrl,
+    ),
     ownerUserId,
     timeZone,
     currency,
