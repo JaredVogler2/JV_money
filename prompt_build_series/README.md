@@ -1,6 +1,6 @@
 # JV Money | Implementation playbook
 
-**Purpose:** A private, iOS-inspired financial assistant for one owner, hosted on Vercel. Start with Chase, allow additional institutions later. Support OpenAI and Anthropic API keys independently, and work without AI.
+JV Money is a private, iOS-inspired financial assistant for one owner, designed for Vercel. It starts with Chase and can support additional institutions later. AI starts off. Phase 09 defines independent OpenAI and Anthropic credentials the owner can add, replace or delete in the approved production app after reauthentication.
 
 ## Start here
 1. Open [the HTML guide](guides/index.html) in a browser (clone/download the repository; GitHub displays HTML source).
@@ -19,7 +19,7 @@
 | 6 | [06_SYNC_RECONCILIATION.md](06_SYNC_RECONCILIATION.md) | Transaction sync and data quality |
 | 7 | [07_CASHFLOW_ENGINE.md](07_CASHFLOW_ENGINE.md) | Deterministic affordability and forecasting |
 | 8 | [08_INSIGHTS.md](08_INSIGHTS.md) | Trends, obligations and paycheck intelligence |
-| 9 | [09_LLM_PROVIDERS.md](09_LLM_PROVIDERS.md) | OpenAI, Anthropic and AI-off mode |
+| 9 | [09_LLM_PROVIDERS.md](09_LLM_PROVIDERS.md) | Owner-managed OpenAI and Anthropic credentials and AI-off mode |
 | 10 | [10_PRIVACY_OPERATIONS.md](10_PRIVACY_OPERATIONS.md) | Privacy, disconnect, recovery and monitoring |
 | 11 | [11_VERCEL_RELEASE.md](11_VERCEL_RELEASE.md) | Deployment, test gates and live activation |
 
@@ -27,7 +27,7 @@
 - [Start and architecture](guides/index.html)
 - [Chase & Plaid setup](guides/01-chase-plaid.html)
 - [Vercel, database and authentication](guides/02-vercel-auth.html)
-- [OpenAI and Anthropic API keys](guides/03-ai-providers.html)
+- [Manage OpenAI and Anthropic credentials](guides/03-ai-providers.html)
 - [Release gate, recovery and cost controls](guides/04-release-and-recovery.html)
 
-These are specifications and instructions, not deployed software. No banking account or live API has been linked. Never commit real credentials, live transaction data or screenshots containing financial information. Keep repository private. Production financial data is not to be used in preview deployments, CI, or coding-agent context. 
+Use the guides as specifications for the numbered implementation phases. Review each phase’s status before following production setup steps. Keep the repository private and use synthetic inputs in demos, previews, local development and CI. Enter provider API keys only in the released, owner-approved app in `APP_MODE=live` at its stable production HTTPS origin. You can leave `LIVE_BANKING_ENABLED=false`.

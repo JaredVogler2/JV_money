@@ -42,7 +42,7 @@ Open [the local demo](http://localhost:3000). Copy `.env.example` to `.env.local
 | `APP_CURRENCY`          | `USD`                   | Currency for integer-cent amounts.                                                                                                  |
 | `AI_MODE`               | `none`                  | External model calls are disabled.                                                                                                  |
 
-Use synthetic data in local development, previews and CI. Managed authentication, storage, banking and model connections are later phases.
+Use synthetic data in local development, previews and CI. Managed authentication, storage, banking and model connections are later phases. In Phase 09, the verified owner will add and manage separate OpenAI and Anthropic keys in Settings → AI after production release. The app will store them encrypted on the server. Vercel will need the vault encryption key or a managed key service identity, with no individual LLM provider keys in its environment settings. See the [approved architecture decision](docs/adr/0008-owner-managed-llm-keys.md).
 
 The [self-hosting guide](docs/self-hosting.md) covers cloning, local startup and the settings to use if you host your own HTTPS copy.
 

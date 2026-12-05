@@ -8,6 +8,12 @@ The web app uses a standalone manifest and local icons. It has no service worker
 
 Verification passed for formatting, lint, 38 unit tests, 12 desktop and mobile Chromium tests, the production demo build and the build output scan. Chromium checked the source links, 320px layout, manifest, icon dimensions and absence of offline demo data storage. Physical-device installation still needs manual verification.
 
+## Owner-approved LLM requirements update
+
+[ADR 0008](docs/adr/0008-owner-managed-llm-keys.md) revises the master contract and the operator guides. Phase 01 Settings explains owner-managed OpenAI and Anthropic keys and keeps AI Off with no credential entry. Phase 09 implements the verified-owner workflow and encrypted vault after the prerequisite gates. This update introduces no migrations, infrastructure secrets, or deployment changes.
+
+The update passed formatting, lint, strict type checking, 30 unit tests, eight Chromium tests and a production demo build. Next.js rejected the client import of the server-only environment module, and the build scan found no synthetic owner identifier. The updated Settings screen loaded in the Cloud preview. The HTML operator guides passed nesting and local-link checks.
+
 ## Phase 01 • Foundation and demo-first scaffold
 
 The credential-free demo foundation passed the Phase 01 technical gate. Owner review is the next gate.

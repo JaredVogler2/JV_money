@@ -39,9 +39,11 @@ export default function SettingsPage() {
                 <Icon name="spark" />
               </span>
               <div className="record-content">
-                <dt className="record-title">AI provider</dt>
+                <dt className="record-title">AI settings</dt>
                 <dd className="record-detail">
-                  Sample answers use the demo snapshot
+                  When owner setup is available, add and manage your own OpenAI
+                  and Anthropic API keys separately here. Key entry is
+                  unavailable in this demo.
                 </dd>
               </div>
               <span className="setting-value">Off</span>

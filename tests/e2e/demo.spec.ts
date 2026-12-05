@@ -77,6 +77,28 @@ test('toggles balance privacy in the demo shell', async ({ page }) => {
   await expect(hiddenAmounts).toHaveCount(0);
 });
 
+test('leaves AI off and key entry unavailable in demo settings', async ({
+  page,
+}) => {
+  await page.goto('/settings');
+
+  const environment = page.getByRole('region', { name: 'Environment' });
+  await expect(
+    environment.getByText('AI settings', { exact: true }),
+  ).toBeVisible();
+  await expect(environment.getByText('Off', { exact: true })).toBeVisible();
+  await expect(
+    environment.getByText(/OpenAI and Anthropic API keys/),
+  ).toBeVisible();
+  await expect(
+    environment.getByText(/Key entry is unavailable in this demo/),
+  ).toBeVisible();
+  await expect(page.getByRole('textbox', { includeHidden: true })).toHaveCount(
+    0,
+  );
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+});
+
 test('serves a private no-store synthetic summary', async ({ request }) => {
   const response = await request.get('/api/demo/summary');
 
