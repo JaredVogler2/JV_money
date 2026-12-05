@@ -1,0 +1,41 @@
+name: Foundation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_MODE: demo
+      LIVE_BANKING_ENABLED: 'false'
+      APP_ORIGIN: http://127.0.0.1:3100
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: node tests/e2e/verify-server-only.mjs
+      - name: Build and scan for server-only environment values
+        env:
+          OWNER_USER_ID: user_test_build_canary_8ba42eb0
+        run: |
+          npm run build
+          node tests/e2e/verify-build-output.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
