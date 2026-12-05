@@ -1,10 +1,10 @@
 # JV Money
 
-JV Money is a budgeting assistant in development. The shareable demo uses fictional balances and transactions to show Today, Ask, Activity, Plan and Settings. It runs in your browser with no sign-in or API keys. Banking and AI integrations are outside this demo.
+JV Money is a budgeting assistant in development. The shareable demo uses fictional balances and transactions to show Today, Ask, Activity, Plan and Settings. It runs in your browser with no sign-in or API keys. The planned production app gives each invited member a private workspace for their own banking and AI settings. See the [approved enrollment and isolation design](docs/adr/0009-invite-only-workspaces.md).
 
 ## Try the demo
 
-Open [finance.jaredvogler.com](https://finance.jaredvogler.com/) on your computer or phone. To add it to your phone’s Home Screen, open that same URL in Safari on iPhone or Chrome on Android and follow the [phone setup guide](docs/self-hosting.md#add-the-demo-to-your-phone).
+Open [finance.jaredvogler.com](https://finance.jaredvogler.com/) on your computer or phone. To add it to your phone’s Home Screen, open that same URL in Safari on iPhone or Chrome on Android and follow the [public setup guide](https://finance.jaredvogler.com/get-the-app/setup).
 
 ## Run locally
 
@@ -19,15 +19,16 @@ npm run dev
 
 Open [the local demo](http://localhost:3000). Copy `.env.example` to `.env.local` if you want to set the safe defaults explicitly.
 
-| Path                | Purpose                                                  |
-| ------------------- | -------------------------------------------------------- |
-| `/`                 | Today shows synthetic balances and the next payday.      |
-| `/ask`              | Preview the question and response experience.            |
-| `/activity`         | Review synthetic transactions.                           |
-| `/plan`             | Review the sample forecast and commitments.              |
-| `/settings`         | Review the demo configuration and planned integrations.  |
-| `/sign-in`          | Public signed-out placeholder for the owner access flow. |
-| `/api/demo/summary` | Read the synthetic summary as JSON.                      |
+| Path                 | Purpose                                                     |
+| -------------------- | ----------------------------------------------------------- |
+| `/`                  | Today shows synthetic balances and the next payday.         |
+| `/ask`               | Preview the question and response experience.               |
+| `/activity`          | Review synthetic transactions.                              |
+| `/plan`              | Review the sample forecast and commitments.                 |
+| `/settings`          | Review the demo configuration and planned integrations.     |
+| `/sign-in`           | Public signed-out placeholder for invitation-only accounts. |
+| `/get-the-app/setup` | Read the public phone and self-hosting instructions.        |
+| `/api/demo/summary`  | Read the synthetic summary as JSON.                         |
 
 ## Configuration
 
@@ -37,12 +38,12 @@ Open [the local demo](http://localhost:3000). Copy `.env.example` to `.env.local
 | `LIVE_BANKING_ENABLED`  | `false`                 | Setting `true` fails configuration validation.                                                                                      |
 | `APP_ORIGIN`            | `http://localhost:3000` | Configured application origin.                                                                                                      |
 | `APP_SOURCE_REPOSITORY` | JV Money on GitHub      | Optional GitHub HTTPS repository URL for the app’s source link.                                                                     |
-| `OWNER_USER_ID`         | Unset                   | Reserved for server-side owner authorization in Phase 03.                                                                           |
+| `OWNER_USER_ID`         | Unset                   | Legacy Phase 01 placeholder. Phase 03 replaces it with server-side membership.                                                      |
 | `APP_TIME_ZONE`         | `America/New_York`      | Default local calendar time zone.                                                                                                   |
 | `APP_CURRENCY`          | `USD`                   | Currency for integer-cent amounts.                                                                                                  |
 | `AI_MODE`               | `none`                  | External model calls are disabled.                                                                                                  |
 
-Use synthetic data in local development, previews and CI. Managed authentication, storage, banking and model connections are later phases. In Phase 09, the verified owner will add and manage separate OpenAI and Anthropic keys in Settings → AI after production release. The app will store them encrypted on the server. Vercel will need the vault encryption key or a managed key service identity, with no individual LLM provider keys in its environment settings. See the [approved architecture decision](docs/adr/0008-owner-managed-llm-keys.md).
+Use synthetic data in local development, previews and CI. Managed authentication, storage, banking and model connections are later phases. In Phase 09, each invited member will add and manage their own OpenAI and Anthropic keys in Settings → AI after production release. The app will store them encrypted on the server. Vercel will need the vault encryption key or a managed key service identity, with no individual LLM provider keys in its environment settings. See the [approved architecture decision](docs/adr/0008-owner-managed-llm-keys.md).
 
 The [self-hosting guide](docs/self-hosting.md) covers cloning, local startup and the settings to use if you host your own HTTPS copy.
 

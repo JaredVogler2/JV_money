@@ -15,9 +15,10 @@ const nextConfig: NextConfig = {
       },
       { source: '/', headers: [privateResponse] },
       {
-        source: '/:route(ask|activity|plan|settings|sign-in|get-the-app)',
+        source: '/:route(ask|activity|plan|settings|sign-in)',
         headers: [privateResponse],
       },
+      { source: '/get-the-app/:path*', headers: [privateResponse] },
       { source: '/api/:path*', headers: [privateResponse] },
     ];
   },

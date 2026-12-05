@@ -1,5 +1,9 @@
 # Build state
 
+## Public setup guide fix
+
+The Get the app screen now opens a same-origin setup guide at `/get-the-app/setup`. Visitors can read the setup steps and view the local commands before obtaining GitHub access. The separate source link still requires an invitation to the private repository. The combined demo passed formatting, lint, the production build and type checking, 38 unit tests, 14 Chromium tests and the synthetic build artifact scan.
+
 ## Phase 02 • Demo sharing and phone installation
 
 The demo provides a Get the app page for adding the hosted web app to an iPhone or Android Home Screen and running a separate copy from GitHub. The owner approved direct public access to the synthetic demo at `finance.jaredvogler.com` and `jv-money-demo.vercel.app`. The source repository stays private with GitHub invitations. [Setup guide](docs/self-hosting.md)
@@ -7,6 +11,14 @@ The demo provides a Get the app page for adding the hosted web app to an iPhone 
 The web app uses a standalone manifest and local icons. It has no service worker or offline financial data. All financial values are fixtures, and preview protection stays separate from public production demo access. The shareable-demo work does not complete the full Phase 02 UI gate.
 
 Verification passed for formatting, lint, 38 unit tests, 12 desktop and mobile Chromium tests, the production demo build and the build output scan. Chromium checked the source links, 320px layout, manifest, icon dimensions and absence of offline demo data storage. Physical-device installation still needs manual verification.
+
+## Invite-only account requirements update
+
+[ADR 0009](docs/adr/0009-invite-only-workspaces.md) records the owner’s approval for invite-only personal workspaces. The revised contract, phase prompts and operator guides cover invitation acceptance, member suspension, workspace-scoped data and jobs, separate member-owned LLM keys, and direct app sign-in after the release checks. Phase 01 Settings and the signed-out screen describe the invitation-only design.
+
+Phase 03 implements actual invitations, authentication and a workspace membership directory. Phase 04 applies workspace isolation to the financial schema. This update uses synthetic data and introduces no migrations or deployment changes. The shareable-demo portion of Phase 02 is implemented. The remaining Phase 02 checks precede Phase 03.
+
+Formatting, lint, strict TypeScript, 30 unit tests, eight desktop and mobile Chromium tests, and a production demo build passed. Next.js rejected a client import of server-only configuration, and the build artifact scan found no synthetic owner identifier. HTML structure and local documentation links passed.
 
 ## Owner-approved LLM requirements update
 

@@ -15,7 +15,10 @@ export default function SignInPage() {
       >
         <Brand />
         <h1 id="sign-in-heading">Sign in to JV Money</h1>
-        <p>Owner sign-in is unavailable in this build.</p>
+        <p>
+          Personal accounts will be invitation-only. Account access is
+          unavailable in this build.
+        </p>
         {canReadDemoScenario() && (
           <Link href="/" className="primary-button">
             Back to demo <Icon name="arrowRight" />

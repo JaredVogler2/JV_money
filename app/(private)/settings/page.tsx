@@ -41,9 +41,9 @@ export default function SettingsPage() {
               <div className="record-content">
                 <dt className="record-title">AI settings</dt>
                 <dd className="record-detail">
-                  When owner setup is available, add and manage your own OpenAI
-                  and Anthropic API keys separately here. Key entry is
-                  unavailable in this demo.
+                  Each invited user will manage separate OpenAI and Anthropic
+                  API keys for their own account here. Key entry is unavailable
+                  in this demo.
                 </dd>
               </div>
               <span className="setting-value">Off</span>
