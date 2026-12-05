@@ -9,6 +9,7 @@ describe('Phase 01 environment', () => {
       mode: 'demo',
       liveBankingEnabled: false,
       origin: 'http://localhost:3000',
+      sourceRepositoryUrl: 'https://github.com/JaredVogler2/JV_money',
       ownerUserId: null,
       timeZone: 'America/New_York',
       currency: 'USD',
@@ -27,6 +28,28 @@ describe('Phase 01 environment', () => {
       liveBankingEnabled: false,
       origin: 'https://sandbox.example.com',
     });
+  });
+
+  it('accepts an alternate GitHub repository for a self-hosted copy', () => {
+    expect(
+      parseAppConfig({
+        APP_SOURCE_REPOSITORY: 'https://github.com/example/demo/',
+      }).sourceRepositoryUrl,
+    ).toBe('https://github.com/example/demo');
+  });
+
+  it.each([
+    'http://github.com/example/demo',
+    'https://github.com.example.com/example/demo',
+    'https://github.com@example.com/example/demo',
+    'https://github.com/example/demo/blob/main/README.md',
+    'https://github.com/example/demo?token=synthetic',
+    'https://github.com/example/demo#fragment',
+    'https://github.com/example/..',
+  ])('rejects invalid source repository URL %s', (sourceRepositoryUrl) => {
+    expect(() =>
+      parseAppConfig({ APP_SOURCE_REPOSITORY: sourceRepositoryUrl }),
+    ).toThrow('APP_SOURCE_REPOSITORY must be an HTTPS GitHub repository URL.');
   });
 
   it.each(['invalid', '', 'Demo'])('rejects unknown mode %j', (mode) => {

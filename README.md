@@ -1,13 +1,18 @@
 # JV Money
 
-JV Money is a private, single-owner budgeting assistant in development. The Phase 01 demo shows a synthetic cash position, recent activity, upcoming commitments and the five app tabs. The fixture amounts are examples for reviewing the application.
+JV Money is a budgeting assistant in development. The shareable demo uses fictional balances and transactions to show Today, Ask, Activity, Plan and Settings. It runs in your browser with no sign-in or API keys. Banking and AI integrations are outside this demo.
+
+## Try the demo
+
+Open [finance.jaredvogler.com](https://finance.jaredvogler.com/) on your computer or phone. To add it to your phone’s Home Screen, open that same URL in Safari on iPhone or Chrome on Android and follow the [phone setup guide](docs/self-hosting.md#add-the-demo-to-your-phone).
 
 ## Run locally
 
-Use Node.js 24 LTS (`.nvmrc`) and npm. The default demo needs no credentials or environment file.
+The [GitHub repository](https://github.com/JaredVogler2/JV_money) stays private. To run the source, first accept the repository owner’s GitHub invitation. Anyone with the hosted demo URL can use the demo without GitHub access.
+
+Use Node.js 24 LTS and npm. If you use nvm, run `nvm use` from the repository to select the version in `.nvmrc`. The default demo needs no application credentials or environment file.
 
 ```sh
-nvm use
 npm ci
 npm run dev
 ```
@@ -26,17 +31,20 @@ Open [the local demo](http://localhost:3000). Copy `.env.example` to `.env.local
 
 ## Configuration
 
-| Variable               | Default                 | Phase 01 behavior                                                                                                                   |
-| ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_MODE`             | `demo`                  | `demo` serves synthetic fixtures. `sandbox` disables the demo data routes and shows the signed-out placeholder. `live` is rejected. |
-| `LIVE_BANKING_ENABLED` | `false`                 | Setting `true` fails configuration validation.                                                                                      |
-| `APP_ORIGIN`           | `http://localhost:3000` | Configured application origin.                                                                                                      |
-| `OWNER_USER_ID`        | Unset                   | Reserved for server-side owner authorization in Phase 03.                                                                           |
-| `APP_TIME_ZONE`        | `America/New_York`      | Default local calendar time zone.                                                                                                   |
-| `APP_CURRENCY`         | `USD`                   | Currency for integer-cent amounts.                                                                                                  |
-| `AI_MODE`              | `none`                  | External model calls are disabled.                                                                                                  |
+| Variable                | Default                 | Phase 01 behavior                                                                                                                   |
+| ----------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_MODE`              | `demo`                  | `demo` serves synthetic fixtures. `sandbox` disables the demo data routes and shows the signed-out placeholder. `live` is rejected. |
+| `LIVE_BANKING_ENABLED`  | `false`                 | Setting `true` fails configuration validation.                                                                                      |
+| `APP_ORIGIN`            | `http://localhost:3000` | Configured application origin.                                                                                                      |
+| `APP_SOURCE_REPOSITORY` | JV Money on GitHub      | Optional GitHub HTTPS repository URL for the app’s source link.                                                                     |
+| `OWNER_USER_ID`         | Unset                   | Reserved for server-side owner authorization in Phase 03.                                                                           |
+| `APP_TIME_ZONE`         | `America/New_York`      | Default local calendar time zone.                                                                                                   |
+| `APP_CURRENCY`          | `USD`                   | Currency for integer-cent amounts.                                                                                                  |
+| `AI_MODE`               | `none`                  | External model calls are disabled.                                                                                                  |
 
 Use synthetic data in local development, previews and CI. Managed authentication, storage, banking and model connections are later phases.
+
+The [self-hosting guide](docs/self-hosting.md) covers cloning, local startup and the settings to use if you host your own HTTPS copy.
 
 ## Verify
 

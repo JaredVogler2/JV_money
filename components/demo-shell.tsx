@@ -94,6 +94,14 @@ export function DemoShell({ children }: { children: ReactNode }) {
             <Brand />
           </Link>
           <div className="header-actions">
+            <Link
+              href="/get-the-app"
+              className="text-link header-app-link"
+              aria-current={pathname === '/get-the-app' ? 'page' : undefined}
+            >
+              <span className="header-app-link-full">Get the app</span>
+              <span className="header-app-link-short">Get app</span>
+            </Link>
             <span className="mode-badge">
               <span aria-hidden="true" />
               Demo

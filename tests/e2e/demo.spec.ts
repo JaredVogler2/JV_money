@@ -1,4 +1,26 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type APIRequestContext } from '@playwright/test';
+
+const appIcons = [
+  { src: '/pwa/icon-192.png', size: 192, purpose: 'any' },
+  { src: '/pwa/icon-512.png', size: 512, purpose: 'any' },
+  { src: '/pwa/icon-maskable-512.png', size: 512, purpose: 'maskable' },
+];
+
+async function expectSquarePng(
+  request: APIRequestContext,
+  src: string,
+  size: number,
+) {
+  const response = await request.get(src);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toMatch(/^image\/png\b/);
+
+  const bytes = await response.body();
+  expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+  expect(bytes.toString('ascii', 12, 16)).toBe('IHDR');
+  expect(bytes.readUInt32BE(16)).toBe(size);
+  expect(bytes.readUInt32BE(20)).toBe(size);
+}
 
 test('navigates all demo tabs and reaches the signed-out screen', async ({
   page,
@@ -70,4 +92,117 @@ test('serves a private no-store synthetic summary', async ({ request }) => {
   const summary = await response.json();
   expect(summary.mode).toBe('demo');
   expect(summary.accounts.length).toBeGreaterThan(0);
+});
+
+test('opens app setup from the header and exposes source links', async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/');
+
+  const appLink = page
+    .getByRole('banner')
+    .getByRole('link', { name: /^Get (the )?app$/ });
+  await expect(appLink).toBeInViewport();
+  await appLink.click();
+
+  await expect(page).toHaveURL('/get-the-app');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Get the app' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Add this demo to your phone' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Run your own copy' }),
+  ).toBeVisible();
+
+  const sourceRepository =
+    process.env.APP_SOURCE_REPOSITORY?.replace(/\/$/, '') ??
+    'https://github.com/JaredVogler2/JV_money';
+  await expect(
+    page.getByRole('link', { name: 'View source on GitHub' }),
+  ).toHaveAttribute('href', sourceRepository);
+  await expect(
+    page.getByRole('link', { name: 'Read the setup guide' }),
+  ).toHaveAttribute(
+    'href',
+    `${sourceRepository}/blob/main/docs/self-hosting.md`,
+  );
+
+  const horizontalOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(horizontalOverflow).toBeLessThanOrEqual(0);
+});
+
+test('serves the standalone manifest and PNG install icons', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const manifestHref = '/manifest.webmanifest';
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    'href',
+    manifestHref,
+  );
+
+  const response = await request.get(manifestHref);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toMatch(
+    /^application\/manifest\+json\b/,
+  );
+  expect(await response.json()).toMatchObject({
+    name: 'JV Money Demo',
+    short_name: 'JV Money',
+    id: '/',
+    start_url: '/',
+    scope: '/',
+    display: 'standalone',
+    icons: expect.arrayContaining(
+      appIcons.map(({ src, size, purpose }) => ({
+        src,
+        sizes: `${size}x${size}`,
+        type: 'image/png',
+        purpose,
+      })),
+    ),
+  });
+
+  for (const { src, size } of appIcons) {
+    await expectSquarePng(request, src, size);
+  }
+
+  const appleIcon = page.locator('link[rel="apple-touch-icon"]');
+  await expect(appleIcon).toHaveAttribute('sizes', '180x180');
+  const appleIconHref = await appleIcon.getAttribute('href');
+  if (!appleIconHref) throw new Error('Missing Apple touch icon URL.');
+  await expectSquarePng(request, appleIconHref, 180);
+});
+
+test('keeps financial demo data out of service worker and Cache API storage', async ({
+  page,
+}) => {
+  await page.goto('/activity');
+
+  const storage = await page.evaluate(async () => {
+    const response = await fetch('/api/demo/summary');
+    if (!response.ok) throw new Error('Expected a readable demo summary.');
+    await response.json();
+
+    return {
+      controlledByServiceWorker: navigator.serviceWorker.controller !== null,
+      registrations: (await navigator.serviceWorker.getRegistrations()).length,
+      cacheNames: await caches.keys(),
+    };
+  });
+
+  expect(storage).toEqual({
+    controlledByServiceWorker: false,
+    registrations: 0,
+    cacheNames: [],
+  });
 });
